@@ -12,7 +12,7 @@ public class Main {
     private static final Scanner SCANNER = new Scanner(System.in);
 
     public static void main(String[] args) {
-        Librarian librarian = new Librarian("LIB001", "Mr.Madhav");
+        Librarian librarian = new Librarian("LIB001", "Mr.M.Livesh");
         Library library = new Library("LibraTrack College Library", librarian);
         library.loadSampleData();
 
@@ -23,28 +23,33 @@ public class Main {
         System.out.println("============================================================");
 
         boolean running = true;
-        while (running) {
-            printMenu();
-            int choice = readMenuChoice("Select an option (0-10): ");
-            System.out.println();
+        try {
+            while (running) {
+                printMenu();
+                int choice = readMenuChoice("Select an option (0-10): ");
+                System.out.println();
 
-            switch (choice) {
-                case 1 -> handleAddBook(library);
-                case 2 -> handleRegisterMember(library);
-                case 3 -> handleSearchBooks(library);
-                case 4 -> handleIssueBook(library);
-                case 5 -> handleReturnBook(library);
-                case 6 -> handleViewMemberLoans(library);
-                case 7 -> handleViewOverdueBooks(library);
-                case 8 -> handleInventorySummary(library);
-                case 9 -> handleListAll(library);
-                case 10 -> handleShowPolicy(library);
-                case 0 -> {
-                    System.out.println("Exiting LibraTrack. Goodbye!");
-                    running = false;
+                switch (choice) {
+                    case 1 -> handleAddBook(library);
+                    case 2 -> handleRegisterMember(library);
+                    case 3 -> handleSearchBooks(library);
+                    case 4 -> handleIssueBook(library);
+                    case 5 -> handleReturnBook(library);
+                    case 6 -> handleViewMemberLoans(library);
+                    case 7 -> handleViewOverdueBooks(library);
+                    case 8 -> handleInventorySummary(library);
+                    case 9 -> handleListAll(library);
+                    case 10 -> handleShowPolicy(library);
+                    case 0 -> {
+                        System.out.println("Exiting LibraTrack. Goodbye!");
+                        running = false;
+                    }
+                    default -> System.out.println("[Error] Please enter a number between 0 and 10.");
                 }
-                default -> System.out.println("[Error] Please enter a number between 0 and 10.");
             }
+        } catch (EndOfInputException e) {
+            System.out.println();
+            System.out.println("Input ended. Exiting LibraTrack.");
         }
         SCANNER.close();
     }
@@ -290,8 +295,12 @@ public class Main {
 
     private static String readLineSafe() {
         if (!SCANNER.hasNextLine()) {
-            throw new IllegalStateException("Input stream ended unexpectedly.");
+            throw new EndOfInputException();
         }
         return SCANNER.nextLine();
+    }
+
+    private static class EndOfInputException extends RuntimeException {
+        private static final long serialVersionUID = 1L;
     }
 }
